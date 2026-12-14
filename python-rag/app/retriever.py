@@ -19,28 +19,30 @@ SYNONYMS = {
     "bhoora": "brown", "surmai": "grey", "gray": "grey",
     "rang": "colour", "color": "colour", "colors": "colour", "colours": "colour",
     # Products / cheezein
-    "khushbu": "perfume", "khushboo": "perfume", "itar": "perfume",
+    "khushbu": "perfume", "khushboo": "perfume", "khushbhu": "perfume", "itar": "perfume", "parfume": "perfume", "perfum": "perfume",
     "fragrance": "perfume", "fragrances": "perfume", "perfumes": "perfume",
     "scent": "perfume", "attar": "perfume",
-    "kapray": "clothes", "kapre": "clothes", "kapde": "clothes", "kapda": "clothes",
+    "kapray": "clothes", "kapre": "clothes", "kapde": "clothes", "kapda": "clothes", "kapra": "clothes", "kapry": "clothes",
     "clothing": "clothes", "outfit": "clothes", "outfits": "clothes", "dressing": "clothes",
-    "hoodies": "hoodie", "shirts": "shirt", "jackets": "jacket",
+    "hoodies": "hoodie", "hoddie": "hoodie", "hudi": "hoodie", "hoodi": "hoodie",
+    "shirts": "shirt", "shrt": "shirt", "jackets": "jacket", "jaket": "jacket", "jackettt": "jacket",
     "trousers": "trouser", "pant": "trouser", "pants": "trouser",
     "dresses": "dress", "kurtis": "kurti", "abayas": "abaya", "tops": "top",
-    "shawls": "shawl", "dupatta": "shawl",
+    "shawls": "shawl", "dupatta": "shawl", "kurtas": "kurta", "kurtta": "kurta", "sweaters": "sweater", "sweter": "sweater", "jens": "jeans", "jean": "jeans", "shalvar": "shalwar", "kamees": "kameez", "abayaa": "abaya", "kurtii": "kurti",
+    "tshirt": "t-shirt", "tee": "t-shirt", "shalwar": "shalwar", "kameez": "kameez",
     # People / log
     "aurat": "women", "aurton": "women", "ladies": "women", "lady": "women",
     "larkiyon": "women", "larki": "women", "woman": "women", "female": "women",
     "mard": "men", "mardon": "men", "gents": "men", "gent": "men",
     "larkon": "men", "larka": "men", "man": "men", "male": "men",
     # Price / qeemat
-    "qeemat": "price", "kimat": "price", "daam": "price", "cost": "price",
+    "qeemat": "price", "kimat": "price", "qeematt": "price", "daam": "price", "cost": "price", "pries": "price", "prise": "price",
     "rates": "price", "rate": "price",
-    "sasta": "cheap", "sasti": "cheap", "saste": "cheap",
+    "sasta": "cheap", "sasti": "cheap", "saste": "cheap", "sasty": "cheap", "budget": "cheap", "cheapest": "cheap", "costliest": "expensive",
     "mehenga": "expensive", "mehengi": "expensive", "mehenge": "expensive",
     "costly": "expensive", "premium": "expensive",
     # Availability / hai kya
-    "available": "stock", "availability": "stock", "milta": "stock",
+    "available": "stock", "availible": "stock", "availability": "stock", "milta": "stock", "mily": "stock", "mile": "stock",
     "milega": "stock", "milegi": "stock",
     # Size
     "naap": "size", "sizes": "size",
@@ -51,13 +53,51 @@ SYNONYMS = {
     "wala": "", "wali": "", "wale": "", "aur": "", "bhi": "", "kuch": "",
     "want": "", "need": "", "looking": "", "show": "", "give": "", "tell": "",
     "sell": "", "sells": "", "get": "", "buy": "", "order": "",
+    "bhai": "", "yr": "", "yar": "", "yaar": "", "please": "", "plz": "", "pls": "",
+    "btao": "", "bta": "", "btado": "", "dikha": "", "dikhao": "", "do": "",
+    "ha": "", "hy": "", "he": "", "k": "", "kr": "", "kar": "", "karo": "",
+    "kesy": "", "kesay": "", "kaise": "", "kese": "", "konsa": "", "konsy": "",
+    "kitny": "", "lagyn": "", "lagen": "", "gy": "", "ga": "", "gi": "",
+    "ayega": "", "ayegi": "", "hoga": "", "hogi": "", "skty": "", "sakta": "", "sakti": "",
+    "yeh": "", "ye": "", "is": "", "us": "", "woh": "", "wo": "", "konsi": "",
 }
 STOP = {"the", "a", "an", "is", "are", "do", "does", "you", "have", "has",
         "i", "me", "please", "for", "of", "to", "in", "on", "any", "some",
         "what", "how", "much", "many", "there", "it", "this", "that"}
 
+# Customer phrasing normalization: slang, short Roman Urdu aur common typos.
+# Ye training nahi hai, sirf haath se likhi hui spelling/phrase safai hai.
+PHRASE_FIXES = [
+    (r"\bassalam\s*(o|u)?\s*alaikum\b", "assalamualaikum"),
+    (r"\bkitny\b", "kitne"), (r"\bkitni\b", "kitni"),
+    (r"\bbta\s*do\b", "bata do"), (r"\bbtao\b", "batao"),
+    (r"\bkesy\b", "kaise"), (r"\bkesay\b", "kaise"), (r"\bkese\b", "kaise"),
+    (r"\bkonsa\b", "konsa"), (r"\bkonsy\b", "konsay"), (r"\bkonsi\b", "konsi"),
+    (r"\bha\b", "hai"), (r"\bhy\b", "hai"),
+    (r"\bk\s+andar\b", "ke andar"), (r"\bk\s+liye\b", "ke liye"),
+    (r"\bsy\b", "se"), (r"\bkr\b", "kar"), (r"\bskty\b", "sakte"),
+    (r"\blagyn\s+gy\b", "lagenge"), (r"\blagen\s+ge\b", "lagenge"),
+    (r"\bmily\s+ga\b", "milega"), (r"\bmile\s+ga\b", "milega"),
+    (r"\bho\s+jayega\b", "ho jayega"), (r"\bna\s+aya\b", "na aaya"),
+    (r"\bwhats\s*app\b", "whatsapp"), (r"\bwatsapp\b", "whatsapp"),
+    (r"\bdelivry\b", "delivery"), (r"\bdelvery\b", "delivery"),
+    (r"\bcoupen\b", "coupon"), (r"\bcupon\b", "coupon"),
+    (r"\bdiscout\b", "discount"), (r"\bdiscont\b", "discount"),
+    (r"\bretun\b", "return"), (r"\bexchnge\b", "exchange"),
+    (r"\bpaymnt\b", "payment"), (r"\boder\b", "order"), (r"\bordar\b", "order"),
+    (r"\bcolur\b", "colour"), (r"\bcolar\b", "colour"),
+    (r"\bavailble\b", "available"), (r"\bavaiable\b", "available"),
+]
+
+def normalize_text(text: str) -> str:
+    low = " " + re.sub(r"[^a-z0-9 ]+", " ", text.lower()) + " "
+    low = re.sub(r"\s+", " ", low)
+    for pattern, replacement in PHRASE_FIXES:
+        low = re.sub(pattern, replacement, low)
+    return low.strip()
+
 def tokens(text: str):
-    words = re.findall(r"[a-z0-9]+", text.lower())
+    words = re.findall(r"[a-z0-9]+", normalize_text(text))
     out = []
     for word in words:
         word = SYNONYMS.get(word, word)
@@ -109,10 +149,10 @@ class ProductRetriever:
 def price_limit(message: str):
     """'5000 se kam' / 'under 5000' / '5000 tak' jaisi had pakdo (Roman Urdu + English)."""
     low = message.lower()
-    m = re.search(r"(\d[\d,]*)\s*(se kam|se neeche|under|below|tak|ke andar)", low)
+    m = re.search(r"(\d[\d,]*)\s*(se kam|se neeche|under|below|tak|ke andar|k andar|andar|range)", low)
     if m:
         return int(m.group(1).replace(",", ""))
-    m = re.search(r"(under|below|max|less than)\s*(?:pkr|rs\.?)?\s*(\d[\d,]*)", low)
+    m = re.search(r"(under|below|max|maximum|less than|budget|range)\s*(?:pkr|rs\.?)?\s*(\d[\d,]*)", low)
     if m:
         return int(m.group(2).replace(",", ""))
     return None
